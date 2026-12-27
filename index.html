@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- build: 20261220-1 -->
+<!-- build: 20261227-1 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -790,6 +790,37 @@ footer code{font-family:var(--font-sans); background:var(--surface-2); padding:2
         {name:"タオルギャザー", reps:"左右30秒×2セット", desc:"床のタオルを足の指でたぐり寄せます。座ったままでOK"}
       ],
       strengthNote: "足首と足裏は着地の土台。ロング走の前日は入れない。"
+    },
+    {
+      week: 15,
+      startLabel: "12/28〜",
+      start: "20261228",
+      end: "20270103",
+      img: "https://tfc-run-record.pages.dev/images/homework/week15.jpg",
+      range: "12/28（月）〜1/3（日）",
+      theme: "短く走って疲れを抜く週",
+      levels: [
+        {name:"ライト", note:"30分続けて走るのがきつい", long:"なし", longNote:"3時間走の疲れを抜きます", easy:"20分×3回", easyNote:"任意：1本の最後に流し100m×4", strength:"週2回（各10分）"},
+        {name:"スタンダード", note:"60分走れる", long:"なし", longNote:"3時間走の疲れを抜きます", easy:"30分×3回", easyNote:"任意：1本の最後に流し100m×4", strength:"週2回（各10分）"},
+        {name:"チャレンジ", note:"90分以上走れる／要申告", long:"2時間", longNote:"【自分だけの案内】1/2か1/3に、最初から最後まで会話できるペースで（チーム共通はお休み）", easy:"40分×3回", easyNote:"今週は3本とも会話できるペースで（目標ペースはお休み）", strength:"週2回（各10分）"}
+      ],
+      points: [
+        "【自分だけの案内】チームはロング走お休みだが、自分は「3時間走から時間があくので」ロング走2時間。1/2（土）か1/3（日）に、最初から最後まで会話できるペースで",
+        "ロング走の前日は休みか軽めに、翌日は必ずお休み",
+        "ゆっくりランは今週、目標ペースなし。3本とも会話できるペースで。脚が重い日は30〜40分の速歩きに替えてOK",
+        "休みは週3日以上。続けて走らず、間に休みを入れる",
+        "お酒の後は走らない。翌朝に残っている日も休みにする",
+        "帰省先や旅先で走るときは、明るい時間に、知っている道か短い往復コースで",
+        "【予定変更】「1/10前後の3時間走」は全員では行わない。長い走りは11月・12月で積めているので、体の様子を見て必要な長さを先生が一人ずつ案内する",
+        "この先：1/16（土）8:00〜 練習会（代々木公園）、1/31（日）10:30 勝田全国マラソン本番"
+      ],
+      strengthTheme: "背中・姿勢まわり・10分",
+      strengthDetail: [
+        {name:"バードドッグ", reps:"左右10回×2セット", desc:"四つんばいで反対側の手と脚を伸ばします。腰は反らさずに"},
+        {name:"バックエクステンション", reps:"10回×2セット", desc:"うつ伏せで胸を少しだけ浮かせます。目線は床のまま"},
+        {name:"うつ伏せWレイズ", reps:"12回×2セット", desc:"両腕をWの形にして床から浮かせ、肩甲骨を寄せます"}
+      ],
+      strengthNote: "背中が丸まりにくくなり、長く走っても姿勢を保ちやすくなる。床があればできるので帰省先でもできる。"
     }
   ];
 
@@ -1084,12 +1115,13 @@ footer code{font-family:var(--font-sans); background:var(--surface-2); padding:2
 
       function row(name, actual, goal, unit, goalText){
         var ok = goal > 0 && actual >= goal;
+        var off = goal === 0;                       // 目標0＝今週はその種目がお休み
         var pct = goal > 0 ? Math.min(100, Math.round(actual / goal * 100)) : 0;
         return '<div class="hw-row">'
           +   '<div class="hw-head">'
           +     '<span class="hw-name">'+name+'</span>'
-          +     '<span class="hw-num"><b>'+actual+'</b> / '+goal+unit+'</span>'
-          +     '<span class="hw-tag'+(ok?' ok':'')+'">'+(ok?'達成':'これから')+'</span>'
+          +     '<span class="hw-num">'+(off ? '—' : '<b>'+actual+'</b> / '+goal+unit)+'</span>'
+          +     '<span class="hw-tag'+(ok?' ok':'')+'">'+(off?'お休み':ok?'達成':'これから')+'</span>'
           +   '</div>'
           +   '<div class="hw-bar"><i style="width:'+pct+'%"></i></div>'
           +   '<div class="hw-goal">目標：'+goalText+'</div>'
